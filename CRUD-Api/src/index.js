@@ -8,6 +8,8 @@ const PORT=process.env.PORT || 4000
 
 app.use(express.json())
 
+import BookRouter from "./routes/book.route.js"
+app.use("/api",BookRouter)
 
 app.listen(PORT,()=>{
     console.log(`app is listening on PORT ${PORT}`)

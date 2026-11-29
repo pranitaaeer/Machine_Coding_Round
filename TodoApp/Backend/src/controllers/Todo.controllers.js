@@ -25,8 +25,14 @@ export const CreateTodo=async(req,res)=>{
 
 export const getTodo=async(_,res)=>{
   try {
-    
-   const Todos=await TodoModal.find()
+    const {page=1,limit=5}=req.query
+    const skip=(page-1)*limit
+
+   const Todos=await TodoModal.find().sort({createdAt:-1}).skip(skip).limit(limit)
+
+   if(!Todos || Todos.length===0){
+      return res.status(400).json({message:"No Todo data found"})
+    }
    return res.status(200).json({message:"Todos get sucessfully",todos:Todos})
 
   } catch (error) {

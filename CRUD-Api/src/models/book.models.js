@@ -20,7 +20,6 @@ const BookSchema=new Schema({
     },
     publishedYear:{
         type:Number,
-        required:[true,"publishedYear is required"],
         default:()=>new Date().getFullYear(),
     },
     isbn:{
@@ -30,12 +29,10 @@ const BookSchema=new Schema({
     },
     price:{
         type:Number,
-        required:[true,"price is required"],
         default:0
     },
     availability:{
         type:Boolean,
-        required:[true,"availability is required"],
         default:true
     }
 
