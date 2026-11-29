@@ -1,5 +1,5 @@
 import {Router} from "express"
-import { CreateBook, deleteBook, getBooks, getSingleBook, updateBook } from "../controllers/book.controller"
+import { CreateBook, deleteBook, getBooks, getSingleBook, updateBook } from "../controllers/book.controller.js"
 
 const route=Router()
 
