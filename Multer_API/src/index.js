@@ -10,6 +10,10 @@ const PORT=process.env.PORT || 4000
 
 app.use(express.json())
 
+import MulterRoute from "./Routes/multer.route.js"
+
+app.use("/api",MulterRoute)
+
 app.listen(PORT,()=>{
     console.log(`app is running on PORT: ${PORT}`)
     DBConnect()

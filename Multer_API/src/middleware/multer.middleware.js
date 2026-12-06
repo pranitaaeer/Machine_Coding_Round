@@ -1,0 +1,17 @@
+import crypto from "crypto"
+import multer from "multer"
+
+const storage= multer.diskStorage({
+    destination:function (_ , _, cb){
+        cb(null,"/public")
+    },
+    filename:function(_,file,cb){
+        crypto.randomBytes(16,function(err,raw){
+            if(err) return cb(err)
+            cb(null,file.fieldnam + '-' + raw.toString('hex'))    
+        })
+    }
+})
+
+const upload=multer({storage})
+export default upload
