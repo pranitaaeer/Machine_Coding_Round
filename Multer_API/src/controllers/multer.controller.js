@@ -17,7 +17,7 @@ export const filehandler= async(req,res)=>{
         }
         
         const data=await MulterModal.create({
-            image:response.data,
+            image:response.data.url,
             public_url:response.data.ufsUrl
         })
         if(!data){
