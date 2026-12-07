@@ -11,7 +11,7 @@ export const filehandler= async(req,res)=>{
         }
 
         // upload on uploadthing
-        const response=await uploadOnUploadthing(image.path)
+        const response=await uploadOnUploadthing(image.path,image.originalname,image.mimetype)
         if(!response?.data?.ufsUrl){
           return res.status(400).json({message:"err in uploading image on uploadthing"})
         }

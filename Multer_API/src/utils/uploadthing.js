@@ -5,11 +5,11 @@ const utApi=new UTApi({
     token:process.env.UPLOADTHING_TOKEN
 })
 
-export const uploadOnUploadthing=async(filepath)=>{
+export const uploadOnUploadthing=async(filepath,originalname,mimetype)=>{
     try {
         const buffer=fs.readFileSync(filepath)
 
-        const file=new UTFile([buffer],"image.png",{type:"image/png"})
+        const file=new UTFile([buffer],originalname,{type:mimetype})
 
         const res=await utApi.uploadFiles(file)
         return res
