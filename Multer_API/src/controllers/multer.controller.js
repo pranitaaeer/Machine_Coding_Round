@@ -1,19 +1,24 @@
 import { MulterModal } from "../models/multer.models.js"
+import { uploadOnUploadthing } from "../utils/uploadthing.js"
 
 
 export const filehandler= async(req,res)=>{
     try {    
-        const image=req.body
+        const image=req.file
 
         if(!image){
           return res.status(400).json({message:"image not found"})
         }
 
         // upload on uploadthing
+        const response=await uploadOnUploadthing(image.path)
+        if(!response?.data?.ufsUrl){
+          return res.status(400).json({message:"err in uploading image on uploadthing"})
+        }
         
         const data=await MulterModal.create({
-            image,
-            public_url:""
+            image:response.data,
+            public_url:response.data.ufsUrl
         })
         if(!data){
           return res.status(400).json({message:"err in uploading image"})
