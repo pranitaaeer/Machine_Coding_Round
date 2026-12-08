@@ -1,0 +1,89 @@
+.container{
+    height: 100vh;
+    background-color: rgba(1, 67, 76, 0.37);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.c-container{
+   display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 50px;
+}
+.chatbox{
+    background-color: white;
+    color: black;
+    border-radius: 10px;
+    max-width: 65%;
+    width: fit-content;
+    min-width: 90px;
+    height: fit-content;
+    padding: 4px 10px;
+    align-self: flex-start;
+
+    >.msg{
+    font-family: 'Gill Sans', Calibri, sans-serif;
+    font-size: 1.2rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+    }
+    >.time{
+        color: gray;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin-left: 5px;
+    }
+}
+
+.chatbox2{
+    background-color: rgb(100, 192, 228);
+    color: black;
+    border-radius: 10px;
+    max-width: 65%;
+    width: fit-content;
+    min-width: 90px;
+    height: fit-content;
+    padding: 4px 10px;
+    align-self:flex-end;
+    
+    >.msg{
+    font-family: 'Gill Sans', Calibri, sans-serif;
+    font-size: 1.2rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+    }
+    >.time{
+        color: gray;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin-left: 115px;
+    }
+}
+
+.input{
+    padding: 15px;
+    border-radius: 20px;
+    width: 80%;
+    border: none;
+    outline: none;
+}
+button{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    background-color: rgb(6, 161, 161);
+    border: none;
+    cursor: pointer;
+}
+.bottom{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100%;
+    overflow: hidden;
+}
