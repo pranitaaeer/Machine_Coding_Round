@@ -7,7 +7,7 @@ const utApi=new UTApi({
 
 export const uplodToUploadthing= async(filepath,originalname,mimetype)=>{
     try {
-        const buffer=fs.readFileSync()
+        const buffer=fs.readFileSync(filepath)
         const file=new UTFile([buffer],originalname,{type:mimetype})
         const res=await utApi.uploadFiles(file)
         return res

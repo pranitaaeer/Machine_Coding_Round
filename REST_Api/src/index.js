@@ -7,6 +7,7 @@ dotenv.config()
 const app=express()
 const PORT=process.env.PORT || 4000
 
+app.use(express.json())
 
 import postRouter from "./routes/posts.routes.js"
 import commentRouter from "./routes/comments.routes.js"

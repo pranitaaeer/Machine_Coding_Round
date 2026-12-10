@@ -9,15 +9,15 @@ export const createPost=async(req,res)=>{
             return res.status(400).json({message:"image is required"})
         }
         const {title,description} = req.body
-        if(!title && !description){
+        if(!title || !description){
             return res.status(400).json({message:"title and description both are required"})
         }
-        const res= await uplodToUploadthing(image.path,image.originalname,image.mimetype)
-        if(!res?.data){
+        const response= await uplodToUploadthing(image.path,image.originalname,image.mimetype)
+        if(!response?.data){
             return res.status(400).json({message:"err in uploading posts on uploadthing"})
         }
         const post=await PostsModel.create({
-            post:res?.data?.ufsUrl,
+            post:response?.data?.ufsUrl,
             title,
             description
         })

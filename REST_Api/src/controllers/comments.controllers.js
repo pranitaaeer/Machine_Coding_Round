@@ -34,7 +34,7 @@ export const addcomment=async(req,res)=>{
 
 export const getComments=async(req,res)=>{
     try {
-        const {page=1,limit=5}=req.body
+        const {page=1,limit=5}=req.query
         
         const comments=await CommentsModel.find().sort({createdAt:-1}).skip((page-1)*limit).limit(limit)
         if(!comments || comments.length===0){

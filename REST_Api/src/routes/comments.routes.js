@@ -3,7 +3,7 @@ import { addcomment, getComments } from "../controllers/comments.controllers.js"
 
 const route=Router()
 
-route.post("/add",addcomment)
-route.get("/get-comments/:postId",getComments)
+route.post("/add/:postId",addcomment)
+route.get("/get-comments",getComments)
 
 export default route
