@@ -1,8 +1,14 @@
 
 import "./App.css"
+import Weather from "./components/Weather"
 
-export const App = () => {
-  return (
-    <div>App</div>
+const App = () => {
+
+  return(
+    <div>
+      <Weather />
+    </div>
   )
 }
+
+export default App
